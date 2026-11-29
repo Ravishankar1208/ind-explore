@@ -1,0 +1,20 @@
+{
+  "name": "jac-explore",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend \"npm run dev --workspace=@jac-explore/backend\" \"npm run dev --workspace=@jac-explore/frontend\"",
+    "dev:backend": "npm run dev --workspace=@jac-explore/backend",
+    "dev:frontend": "npm run dev --workspace=@jac-explore/frontend",
+    "build": "npm run build --workspace=@jac-explore/frontend",
+    "start": "npm run start --workspace=@jac-explore/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
+
